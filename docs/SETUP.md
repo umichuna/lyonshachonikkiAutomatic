@@ -138,7 +138,8 @@ const GAS_URL = ""; // ← ここに手順3で控えたウェブアプリのURL�
 
 - **「GASのURLが未設定です」と出る** → 手順4を実施してください
 - **プレビューが真っ白** → `template/article-template.html` が同じ階層(または相対パス)にあるか確認。`file://` で開いていないか確認
-- **掲載時に 403「Resource not accessible by personal access token」** → GitHubトークンの権限不足です。Fine-grained token の **Repository access で当リポジトリを選択**し、**Permissions → Contents を「Read and write」** に設定してください。トークンを作り直したら、GASのスクリプトプロパティ `GITHUB_TOKEN` を新しい値に更新して再デプロイします。
+- **掲載時に 401「Bad credentials」** → GitHubトークンが無効です(期限切れ・取り消し・削除)。Fine-grained token は有効期限が必須なので、期限が来ると自動的にこのエラーになります。[新しいトークンを発行](https://github.com/settings/personal-access-tokens/new)し(手順1と同じ設定)、GASのスクリプトプロパティ `GITHUB_TOKEN` を新しい値に書き換えて保存してください(再デプロイは不要・保存した時点で次回の実行から反映されます)。
+- **掲載時に 403「Resource not accessible by personal access token」** → GitHubトークンの権限不足です。Fine-grained token の **Repository access で当リポジトリを選択**し、**Permissions → Contents を「Read and write」** に設定してください。トークンを作り直したら、GASのスクリプトプロパティ `GITHUB_TOKEN` を新しい値に更新して保存します(再デプロイ不要)。
 - **掲載時にその他の「GitHubへのデプロイに失敗しました」** → リポジトリ名・オーナー名(`GITHUB_OWNER`/`GITHUB_REPO`)の設定を確認
 - **Vol番号がおかしい(実際の記事数と合わない)** → `SHEET_NAME` が社長日記専用タブを指しているか確認してください。採番はそのタブの「タイトル列(C)のデータ行数 + 1」です。掲載履歴タブで実際に読んでいる行を確認できます
 - **記事を修正したのに前の内容のまま表示される / 掲載直後にURLを開くと404になる** → 故障ではありません。GitHub Pagesへの反映に**数分かかることがあります**。少し待ってから画面を更新してください。それでも古い内容が出る場合はブラウザのキャッシュが原因なので、スーパーリロード(強制再読み込み)するか、シークレットウィンドウで開き直すと新しい内容になります。
